@@ -103,10 +103,10 @@ export function Footer() {
     <footer className="border-t border-line px-4 py-10 sm:px-8 lg:px-12">
       <div className="mx-auto flex max-w-[1360px] flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2.5 text-[15px] font-semibold">
-          <Mark size={20} /> Right-Sized Builds
+          <Mark size={20} /> Right Sized Builds
         </div>
         <div className="mono flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-muted">
-          <span>© 2026 Right-Sized Builds</span>
+          <span>© 2026 Right Sized Builds</span>
           <a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-ink-2 hover:text-sel">
             youtube.com/@rightsizedbuilds <ArrowUpRight />
           </a>

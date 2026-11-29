@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { YOUTUBE_URL } from "@/lib/content";
 import { ArrowUpRight, Mark } from "./ui";
 
-const TITLE = "Right-Sized Builds";
+const TITLE = "Right Sized Builds";
 const DONE = 5;
 
 type Box = { name: string; x: number; y: number; w: number; h: number };
@@ -74,7 +74,7 @@ const CODE: ReactNode[] = [
   <>&nbsp;&nbsp;<span className="text-sel">return</span> (</>,
   <>&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span className="text-claude">h1</span> className=<span className="text-ok">&quot;text-[clamp(3rem,11vw,10rem)]</span></>,
   <>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-ok">font-semibold tracking-[-0.05em]&quot;</span>&gt;</>,
-  <>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Right-Sized Builds</>,
+  <>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Right Sized Builds</>,
   <>&nbsp;&nbsp;&nbsp;&nbsp;&lt;/<span className="text-claude">h1</span>&gt;</>,
   <>&nbsp;&nbsp;);</>,
   <>{"}"} <span className="text-muted">{"// written by Claude Code, reviewed by you"}</span></>,
@@ -223,7 +223,7 @@ export default function Hero() {
 
   const layers: { id: string; icon: string; label: string; href?: string; depth?: number }[] = [
     { id: "home", icon: "#", label: "Home · Desktop" },
-    { id: "title", icon: "T", label: "Right-Sized Builds", depth: 1 },
+    { id: "title", icon: "T", label: "Right Sized Builds", depth: 1 },
     { id: "statement", icon: "¶", label: "Statement", depth: 1 },
     { id: "button", icon: "◇", label: "Button", depth: 1 },
     { id: "deploy", icon: "▣", label: "first-deploy.png", depth: 1 },
@@ -241,7 +241,7 @@ export default function Hero() {
       <header className="relative z-20 flex items-center justify-between gap-3 border-b border-line bg-paper/90 px-4 py-3 backdrop-blur sm:px-6 lg:px-8">
         <a href="#" className="flex min-w-0 items-center gap-2.5">
           <Mark />
-          <span className="truncate text-[15px] font-semibold tracking-tight sm:text-[17px]">Right-Sized Builds</span>
+          <span className="truncate text-[15px] font-semibold tracking-tight sm:text-[17px]">Right Sized Builds</span>
           <span className="hidden text-[15px] text-muted sm:inline sm:text-[17px]">/ Live build</span>
         </a>
         <div className="flex items-center gap-2 sm:gap-3">

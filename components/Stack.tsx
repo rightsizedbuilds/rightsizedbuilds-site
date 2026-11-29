@@ -54,7 +54,7 @@ function Visual({ id }: { id: string }) {
       return (
         <div className="space-y-0.5">
           <div className="mono text-[9px] text-muted">rightsizedbuilds.com</div>
-          <div className="text-[12px] font-medium text-[#1a0dab]">Right-Sized Builds</div>
+          <div className="text-[12px] font-medium text-[#1a0dab]">Right Sized Builds</div>
           <div className="text-[10px] text-ink-2">Build real projects with Claude Code, and ship them properly…</div>
         </div>
       );
@@ -75,11 +75,11 @@ function SiteCard() {
   return (
     <div className="flex h-full flex-col p-[6%]">
       <div className="flex items-center gap-1.5 text-[11px] font-semibold">
-        <span className="h-2.5 w-2.5 rounded-sm bg-ink" /> Right-Sized Builds
+        <span className="h-2.5 w-2.5 rounded-sm bg-ink" /> Right Sized Builds
         <span className="mono ml-auto text-[9px] font-normal text-muted">Stack · Videos · Rules</span>
       </div>
       <div className="mt-auto">
-        <div className="text-[clamp(1.4rem,3vw,2.6rem)] leading-[0.95] font-semibold tracking-[-0.05em]">Right-Sized Builds</div>
+        <div className="text-[clamp(1.4rem,3vw,2.6rem)] leading-[0.95] font-semibold tracking-[-0.05em]">Right Sized Builds</div>
         <div className="mt-2 max-w-[80%] text-[11px] text-ink-2">Build real projects with Claude Code, and ship them properly.</div>
         <div className="mt-3 inline-flex rounded-md bg-ink px-2.5 py-1 text-[10px] text-paper">See what&apos;s under a live site</div>
       </div>

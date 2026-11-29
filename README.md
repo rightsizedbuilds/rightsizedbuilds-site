@@ -1,6 +1,6 @@
 # rightsizedbuilds.com
 
-The site for **Right-Sized Builds**, a YouTube channel about building real projects with Claude Code and shipping them properly.
+The site for **Right Sized Builds**, a YouTube channel about building real projects with Claude Code and shipping them properly.
 
 - Next.js (App Router) + Tailwind, a single static page
 - Built with Claude Code, deployed on Vercel, domain on Cloudflare
