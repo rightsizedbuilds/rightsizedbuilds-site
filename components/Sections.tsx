@@ -1,4 +1,5 @@
 import { AUDIENCE, LAYERS, RULES, VIDEOS, YOUTUBE_URL } from "@/lib/content";
+import Image from "next/image";
 import { ArrowUpRight, Mark, SectionHeader } from "./ui";
 
 export function Videos() {
@@ -17,8 +18,18 @@ export function Videos() {
               </div>
               <div className="group relative flex h-full flex-col rounded-2xl border border-line bg-card p-5 transition hover:-translate-y-1 hover:border-sel hover:shadow-[0_24px_50px_-30px_rgba(14,17,22,0.4)]">
                 <div className="canvas-dots relative flex aspect-video items-end overflow-hidden rounded-xl border border-line bg-paper p-4">
-                  <span className="text-[64px] leading-none font-semibold tracking-[-0.06em] text-ink/90">{v.n}</span>
-                  <span className="mono absolute right-3 top-3 rounded-full bg-card px-2.5 py-1 text-[10px] text-ink-2">{v.status}</span>
+                  {v.thumb ? (
+                    <Image
+                      src={v.thumb}
+                      alt={`Video ${v.n} thumbnail: ${v.title}`}
+                      fill
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                      className="object-cover transition duration-300 group-hover:scale-[1.02]"
+                    />
+                  ) : (
+                    <span className="text-[64px] leading-none font-semibold tracking-[-0.06em] text-ink/90">{v.n}</span>
+                  )}
+                  <span className={`mono absolute top-3 z-10 rounded-full bg-card px-2.5 py-1 text-[10px] text-ink-2 shadow-sm ${v.thumb ? "left-3" : "right-3"}`}>{v.status}</span>
                 </div>
                 <h3 className="mt-5 text-[20px] leading-snug font-semibold tracking-tight">
                   {v.url ? (

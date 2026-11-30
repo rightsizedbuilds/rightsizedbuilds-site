@@ -85,7 +85,7 @@ export const LAYERS: Layer[] = [
   },
 ];
 
-export type Video = { n: string; slug: string; title: string; line: string; status: string; layers: string[]; url?: string };
+export type Video = { n: string; slug: string; title: string; line: string; status: string; layers: string[]; url?: string; thumb?: string };
 
 export const VIDEOS: Video[] = [
   {
@@ -93,6 +93,7 @@ export const VIDEOS: Video[] = [
     slug: "01-deploy",
     title: "Deploy your Claude Code site to your own domain",
     url: "https://www.youtube.com/watch?v=iPbB51hsboA",
+    thumb: "/videos/01.jpg",
     line: "GitHub, Vercel, a domain and HTTPS, and every push updates the live site.",
     status: "Out now",
     layers: ["code", "github", "vercel", "domain", "https"],
