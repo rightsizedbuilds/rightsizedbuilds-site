@@ -71,6 +71,29 @@ function Visual({ id }: { id: string }) {
   }
 }
 
+/* One-line summary printed on the visible front edge of each exploded plane */
+function Strip({ id }: { id: string }) {
+  const dot = (c: string) => <span className={`inline-block h-2 w-2 shrink-0 rounded-full ${c}`} />;
+  switch (id) {
+    case "code":
+      return <><span className="text-sel">app/page.tsx</span><span className="text-muted">·</span><span>.gitignore</span><span className="text-ok">✓ node_modules .next .env*</span></>;
+    case "github":
+      return <><span className="font-semibold text-ink">rightsizedbuilds-site</span><span className="text-muted">·</span><span>⎇ main</span><span className="text-muted">· pushed 2 min ago</span></>;
+    case "vercel":
+      return <><span className="text-ink">▲</span>{dot("bg-ok")}<span>Ready · Production</span><span className="text-muted">· built in 48s</span></>;
+    case "domain":
+      return <><span>A @</span><span className="text-muted">→</span><span>CNAME www</span><span className="text-muted">·</span><span className="text-ok">☁ DNS only</span></>;
+    case "https":
+      return <><span>🔒 https://rightsizedbuilds.com</span><span className="text-ok">✓ cert auto-renews</span></>;
+    case "google":
+      return <><span className="font-semibold text-[#4285f4]">G</span><span className="text-[#1a0dab]">Right-Sized Builds</span><span className="text-muted">· rightsizedbuilds.com</span></>;
+    case "safety":
+      return <><span className="text-ok">✓ no keys in git</span><span className="text-ok">✓ no secrets in the browser</span><span className="text-claude">◐ server checks</span></>;
+    default:
+      return null;
+  }
+}
+
 function SiteCard() {
   return (
     <div className="flex h-full flex-col p-[6%]">
@@ -274,7 +297,7 @@ export default function Stack() {
                 }}
               >
                 {planes.map((pl, i) => {
-                  const z = (i - planes.length) * 44;
+                  const z = (i - planes.length) * 62;
                   const on = sel === pl.id;
                   const dim = !lit.has(pl.id) && !on;
                   return (
@@ -295,16 +318,14 @@ export default function Stack() {
                         pointerEvents: settled ? "auto" : "none",
                       }}
                     >
-                      <div className="absolute right-[6%] top-[12%] w-[46%]">
-                        <Visual id={pl.id} />
-                      </div>
                       <span
-                        className={`mono absolute -left-3 top-1/2 -translate-x-full -translate-y-1/2 rounded-md px-2 py-0.5 text-[11px] whitespace-nowrap ${
-                          on ? "bg-ink text-paper" : "bg-sel text-white"
-                        }`}
+                        className="mono absolute inset-x-[4%] bottom-[3.5%] flex items-center gap-2.5 overflow-hidden text-[13px] whitespace-nowrap text-ink-2"
                         style={{ opacity: "clamp(0, calc(var(--e, 0) * 1.6 - 0.6), 1)", visibility: exploded ? "visible" : "hidden" }}
                       >
-                        {pl.label}
+                        <span className={`shrink-0 rounded-md px-2 py-0.5 text-[12px] ${on ? "bg-ink text-paper" : "bg-sel text-white"}`}>
+                          {pl.label}
+                        </span>
+                        <Strip id={pl.id} />
                       </span>
                     </button>
                   );
