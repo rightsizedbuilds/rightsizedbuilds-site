@@ -232,12 +232,12 @@ export default function Stack() {
               ))}
             </div>
             <a
-              href={YOUTUBE_URL}
+              href={VIDEOS.find((v) => v.n === current.video)?.url ?? YOUTUBE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-xl bg-ink px-6 text-[16px] font-medium text-paper transition hover:bg-ink-2"
             >
-              {current.status === "now" ? `Video ${current.video} · this week` : `Video ${current.video} · coming soon`} <ArrowUpRight />
+              {VIDEOS.find((v) => v.n === current.video)?.url ? `Watch Video ${current.video}` : `Video ${current.video} · coming soon`} <ArrowUpRight />
             </a>
 
             <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Layers">

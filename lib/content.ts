@@ -1,4 +1,5 @@
 export const YOUTUBE_URL = "https://www.youtube.com/@rightsizedbuilds";
+export const VIDEO_01_URL = "https://www.youtube.com/watch?v=iPbB51hsboA";
 
 export type Layer = {
   id: string;
@@ -84,13 +85,16 @@ export const LAYERS: Layer[] = [
   },
 ];
 
-export const VIDEOS = [
+export type Video = { n: string; slug: string; title: string; line: string; status: string; layers: string[]; url?: string };
+
+export const VIDEOS: Video[] = [
   {
     n: "01",
     slug: "01-deploy",
     title: "Deploy your Claude Code site to your own domain",
+    url: "https://www.youtube.com/watch?v=iPbB51hsboA",
     line: "GitHub, Vercel, a domain and HTTPS, and every push updates the live site.",
-    status: "This week",
+    status: "Out now",
     layers: ["code", "github", "vercel", "domain", "https"],
   },
   {

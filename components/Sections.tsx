@@ -15,12 +15,20 @@ export function Videos() {
               <div className="mono mb-2 text-[11px] text-muted">
                 <span className="text-sel">#</span> Frame · {v.slug}
               </div>
-              <div className="group flex h-full flex-col rounded-2xl border border-line bg-card p-5 transition hover:-translate-y-1 hover:border-sel hover:shadow-[0_24px_50px_-30px_rgba(14,17,22,0.4)]">
+              <div className="group relative flex h-full flex-col rounded-2xl border border-line bg-card p-5 transition hover:-translate-y-1 hover:border-sel hover:shadow-[0_24px_50px_-30px_rgba(14,17,22,0.4)]">
                 <div className="canvas-dots relative flex aspect-video items-end overflow-hidden rounded-xl border border-line bg-paper p-4">
                   <span className="text-[64px] leading-none font-semibold tracking-[-0.06em] text-ink/90">{v.n}</span>
                   <span className="mono absolute right-3 top-3 rounded-full bg-card px-2.5 py-1 text-[10px] text-ink-2">{v.status}</span>
                 </div>
-                <h3 className="mt-5 text-[20px] leading-snug font-semibold tracking-tight">{v.title}</h3>
+                <h3 className="mt-5 text-[20px] leading-snug font-semibold tracking-tight">
+                  {v.url ? (
+                    <a href={v.url} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0 hover:text-sel">
+                      {v.title}
+                    </a>
+                  ) : (
+                    v.title
+                  )}
+                </h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{v.line}</p>
                 <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
                   {v.layers.map((id) => (

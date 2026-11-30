@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { YOUTUBE_URL } from "@/lib/content";
+import { VIDEO_01_URL, YOUTUBE_URL } from "@/lib/content";
 import { ArrowUpRight, Mark } from "./ui";
 
 const TITLE = "Right-Sized Builds";
@@ -227,7 +227,7 @@ export default function Hero() {
     { id: "statement", icon: "¶", label: "Statement", depth: 1 },
     { id: "button", icon: "◇", label: "Button", depth: 1 },
     { id: "deploy", icon: "▣", label: "first-deploy.png", depth: 1 },
-    { id: "building", icon: "◇", label: "Currently building", depth: 1 },
+    { id: "building", icon: "◇", label: "Just published", depth: 1 },
     { id: "comment", icon: "◌", label: "Comment: Claude", depth: 1 },
     { id: "s-stack", icon: "▤", label: "The stack", href: "#stack" },
     { id: "s-videos", icon: "▤", label: "Videos", href: "#videos" },
@@ -455,7 +455,7 @@ export default function Hero() {
                   </svg>
                 </a>
               </Block>
-              <span className="mono text-[12px] text-muted">Video 01 is coming this week</span>
+              <a href={VIDEO_01_URL} target="_blank" rel="noopener noreferrer" className="mono text-[12px] text-muted underline-offset-4 hover:text-sel hover:underline">Video 01 is out: watch it on YouTube ↗</a>
             </div>
 
             {/* Lower row: tile + building card (mobile/tablet: panels follow) */}
@@ -482,8 +482,8 @@ export default function Hero() {
                 </div>
               </Block>
 
-              <Block phase={phase} at={4} label="Currently building" id="building" hl={hl}>
-                <div className="mono mb-2 text-[11px] text-sel">◇ Currently building</div>
+              <Block phase={phase} at={4} label="Just published" id="building" hl={hl}>
+                <div className="mono mb-2 text-[11px] text-sel">◇ Just published</div>
                 <div className="rounded-2xl border border-line bg-card p-4 shadow-[0_18px_40px_-24px_rgba(14,17,22,0.35)]">
                   <div className="flex items-center gap-2 text-[12px] text-ink-2">
                     <span className="h-3.5 w-3.5 rounded bg-ink" /> Video 01
@@ -491,8 +491,8 @@ export default function Hero() {
                   <div className="mt-2 text-[20px] leading-tight font-semibold tracking-tight">Deploy to your own domain</div>
                   <div className="mono mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px]">
                     <span className="text-ok">✓ script</span>
-                    <span className="text-claude">◐ record</span>
-                    <span className="text-muted">○ publish</span>
+                    <span className="text-ok">✓ record</span>
+                    <span className="text-ok">✓ publish</span>
                   </div>
                   <div className="mt-3 flex h-10 items-end gap-1" aria-hidden="true">
                     {[30, 45, 38, 60, 52, 70, 64, 100].map((h, i) => (
@@ -500,12 +500,12 @@ export default function Hero() {
                     ))}
                   </div>
                   <a
-                    href={YOUTUBE_URL}
+                    href={VIDEO_01_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-4 flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-sel text-[14px] font-medium text-white transition hover:brightness-110"
                   >
-                    Follow on YouTube <ArrowUpRight />
+                    Watch Video 01 <ArrowUpRight />
                   </a>
                 </div>
               </Block>
